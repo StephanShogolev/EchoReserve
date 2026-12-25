@@ -79,19 +79,24 @@ struct CatalogView: View {
             
         case .loaded(let spaces):
             List(spaces) {space in
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(space.title)
-                        .font(.headline)
-                    HStack {
-                        Text(space.category)
-                        Spacer()
-                        Text("\(space.pricePerHour) Р/ч")
-                        Text("★ \(space.rating, specifier: "%.1f")")
+                NavigationLink(value: space) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(space.title)
+                            .font(.headline)
+                        HStack {
+                            Text(space.category)
+                            Spacer()
+                            Text("\(space.pricePerHour) Р/ч")
+                            Text("★ \(space.rating, specifier: "%.1f")")
+                        }
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                     }
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .padding(.vertical, 4)
                 }
-                .padding(.vertical, 4)
+            }
+            .navigationDestination(for: Space.self) { space in
+                SpaceDetailView(space: space)
             }
             .refreshable {
                 await load()
