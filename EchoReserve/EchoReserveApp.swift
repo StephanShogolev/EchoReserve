@@ -11,7 +11,7 @@ import SwiftUI
 struct EchoReserveApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            CatalogView(repository: MockCatalogRepository(scenario: .normal))
         }
     }
 }
